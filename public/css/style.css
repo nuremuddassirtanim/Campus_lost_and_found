@@ -1,22 +1,4 @@
-/* ==========================================================================
-   AIUB Lost & Found — stylesheet
-   Contents
-     1.  Tokens
-     2.  Reset and base type
-     3.  Utilities
-     4.  Layout
-     5.  Navigation
-     6.  Footer
-     7.  Blueprint frame
-     8.  Buttons
-     9.  Tags
-     10. Forms
-     11. Filters and feed
-     12. Stats
-     13. Tables
-     14. Spec list and imagery
-     15. Responsive
-   ========================================================================== */
+/* AIUB Lost & Found stylesheet */
 
 :root {
   /* ground and ink */
@@ -58,7 +40,7 @@
   --ease-slow: 0.22s ease;
 }
 
-/* 2. Reset and base type -------------------------------------------------- */
+/* Reset and base type */
 
 * {
   box-sizing: border-box;
@@ -66,7 +48,7 @@
 
 html,
 body {
-  /* stops the stray horizontal scrollbar when a row is a few px too wide */
+  /* no horizontal scroll */
   max-width: 100%;
   overflow-x: hidden;
 }
@@ -144,7 +126,7 @@ code {
   background: var(--accent-100);
 }
 
-/* 3. Utilities ------------------------------------------------------------ */
+/* Utilities */
 
 .muted {
   color: var(--muted);
@@ -176,7 +158,7 @@ code {
   color: var(--muted);
 }
 
-/* 4. Layout --------------------------------------------------------------- */
+/* Layout */
 
 .wrap {
   max-width: 1080px;
@@ -195,13 +177,17 @@ code {
   margin-right: auto;
 }
 
+.narrow.align-start {
+  margin-left: 0;
+}
+
 .stack {
   display: flex;
   flex-direction: column;
   gap: var(--s3);
 }
 
-/* 5. Navigation ----------------------------------------------------------- */
+/* Navigation */
 
 .nav {
   position: sticky;
@@ -243,7 +229,7 @@ code {
   transition: color var(--ease);
 }
 
-/* underline grows from the left instead of a colour flash */
+/* nav underline animation */
 .nav-links a::after {
   content: '';
   position: absolute;
@@ -270,7 +256,7 @@ code {
   margin-left: auto;
 }
 
-/* 6. Footer --------------------------------------------------------------- */
+/* Footer */
 
 .foot {
   display: flex;
@@ -290,9 +276,7 @@ code {
   letter-spacing: 0.1em;
 }
 
-/* 7. Blueprint frame -----------------------------------------------------
-   .blueprint draws the hairline box; four <i class="corner …"> children
-   draw the "+" registration marks.                                      */
+/* Blueprint frame: hairline box with "+" corner marks */
 
 .blueprint {
   position: relative;
@@ -347,7 +331,7 @@ code {
   bottom: -4px;
 }
 
-/* 8. Buttons -------------------------------------------------------------- */
+/* Buttons */
 
 .btn {
   display: inline-block;
@@ -430,7 +414,7 @@ code {
   transform: none;
 }
 
-/* 9. Tags ----------------------------------------------------------------- */
+/* Tags */
 
 .tag {
   padding: 3px 8px;
@@ -477,7 +461,7 @@ code {
   color: var(--bad-ink);
 }
 
-/* 10. Forms --------------------------------------------------------------- */
+/* Forms */
 
 .field {
   display: flex;
@@ -598,7 +582,7 @@ textarea.input {
   border-top: 1px solid var(--line);
 }
 
-/* 11. Filters and feed ---------------------------------------------------- */
+/* Filters and feed */
 
 .filters {
   display: grid;
@@ -639,7 +623,7 @@ textarea.input {
   padding-top: var(--s3);
 }
 
-/* 12. Stats --------------------------------------------------------------- */
+/* Stats */
 
 .stats {
   display: grid;
@@ -667,7 +651,7 @@ textarea.input {
   color: var(--muted);
 }
 
-/* 13. Tables -------------------------------------------------------------- */
+/* Tables */
 
 .table {
   width: 100%;
@@ -713,7 +697,7 @@ textarea.input {
   gap: var(--s2);
 }
 
-/* 14. Spec list and imagery ---------------------------------------------- */
+/* Spec list and imagery */
 
 .spec {
   display: grid;
@@ -751,7 +735,7 @@ textarea.input {
   mix-blend-mode: multiply;
 }
 
-/* 15. Responsive ---------------------------------------------------------- */
+/* Responsive */
 
 @media (max-width: 640px) {
   h1 {
@@ -782,7 +766,7 @@ textarea.input {
 }
 
 
-/* 16. Type and nav overrides --------------------------------------------- */
+/* Fonts and nav */
 
 :root {
   --font-display: 'Lora', Georgia, serif;
@@ -828,7 +812,7 @@ h4 { font-family: var(--font-mono); color: #000000; }
   .nav-links { width: 100%; gap: var(--s4); margin-right: 0; }
 }
 
-/* 17. Footer pinned to the bottom on short pages ------------------------- */
+/* Sticky footer */
 
 body {
   display: flex;
@@ -845,7 +829,7 @@ body {
   flex-shrink: 0;
 }
 
-/* 19. Three filter controls instead of four ------------------------------ */
+/* Filters: three columns */
 
 .filters {
   grid-template-columns: repeat(3, 1fr);
