@@ -65,20 +65,6 @@ This portal puts every lost and found report in **one searchable place**. Every 
 
 **Item categories:** Electronics, ID & cards, Books & notes, Bags, Keys, Clothing, Other
 
-## Screenshots
-
-| Home feed (guest view) | Report an item |
-|---|---|
-| ![Home feed](docs/screenshots/home-feed.png) | ![Report form](docs/screenshots/report-form.png) |
-
-| Item detail and claim | My Dashboard |
-|---|---|
-| ![Item detail](docs/screenshots/item-detail.png) | ![My dashboard](docs/screenshots/my-dashboard.png) |
-
-| Student registration | Admin moderation |
-|---|---|
-| ![Register](docs/screenshots/register.png) | ![Admin moderation](docs/screenshots/admin-moderation.png) |
-
 ## How It Works
 
 ```mermaid
@@ -141,8 +127,6 @@ Four tables:
 | `items` | Lost/found reports (reference ID, type, title, category, location, description, verification question, photo, status) |
 | `claims` | Claims on items (answer, contact, status). One claim per user per item |
 | `remember_tokens` | Hashed "keep me logged in" tokens with expiry |
-
-![ER Diagram](docs/screenshots/er-diagram.png)
 
 ## Getting Started
 
