@@ -1,10 +1,10 @@
-/* AIUB Lost & Found — AJAX, cookies, small UI helpers. No dependencies. */
+/* AIUB Lost & Found: AJAX, cookies and UI helpers */
 (function () {
   'use strict';
   var BASE = (window.LF && window.LF.base) || '';
   var CSRF = (window.LF && window.LF.csrf) || '';
 
-  // ── cookie helpers ──────────────────────────────────────────────
+  // cookie helpers
   var Cookie = {
     set: function (name, value, days) {
       document.cookie = name + '=' + encodeURIComponent(value) +
@@ -19,7 +19,7 @@
     }
   };
 
-  // ── fetch wrapper ───────────────────────────────────────────────
+  // fetch wrapper
   function post(path, body) {
     var isForm = body instanceof FormData;
     if (isForm) { body.append('csrf', CSRF); }
@@ -76,7 +76,7 @@
   wire('report-form',   { busy: 'Submitting\u2026', multipart: true, reset: true });
   wire('claim-form',    { busy: 'Filing claim\u2026', reset: true });
 
-  // ── feed: live AJAX filtering, prefs remembered in a cookie ─────
+  // feed filters
   var filters = document.getElementById('feed-filters');
   var feed    = document.getElementById('feed');
 
@@ -127,7 +127,7 @@
     }
   }
 
-  // ── admin: approve / reject without a page reload ───────────────
+  // admin actions
   document.addEventListener('click', function (e) {
     var btn = e.target.closest('[data-item-status], [data-claim-status]');
     if (!btn) { return; }

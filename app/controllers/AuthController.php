@@ -13,7 +13,6 @@ final class AuthController extends Controller
         $this->view('auth/register', ['title' => 'Register']);
     }
 
-    /** POST /api/auth/login — called by AJAX, also works as a plain form post. */
     public function login(): void
     {
         $in = $this->input();
@@ -44,7 +43,6 @@ final class AuthController extends Controller
         ]);
     }
 
-    /** POST /api/auth/register — students only; sends them to the login screen after. */
     public function register(): void
     {
         $in = $this->input();
@@ -58,6 +56,7 @@ final class AuthController extends Controller
 
     public function logout(): void
     {
+        if (!Session::checkCsrf($_POST['csrf'] ?? null)) { $this->redirect('/'); }
         if ($id = Session::id()) { User::clearRememberTokens($id); }
         setcookie('lf_remember', '', [
             'expires' => time() - 3600,

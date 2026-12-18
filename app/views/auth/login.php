@@ -17,6 +17,6 @@
 
   <div class="demo">
     <p class="small muted">Demo account</p>
-    <p class="small"><code>admin@aiub.edu</code> / <code>admin123</code> — staff moderation view.</p>
+    <p class="small"><code>admin@aiub.edu</code> / <code>admin123</code> (staff moderation view)</p>
   </div>
 </section>

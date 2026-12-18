@@ -8,9 +8,9 @@ final class Session
         }
         session_name(Config::get('app.session_name', 'LFSESSID'));
         session_set_cookie_params([
-            'lifetime' => 0,                 // session cookie
+            'lifetime' => 0,
             'path'     => Config::get('app.base_url') . '/',
-            'httponly' => true,              // not readable from JS
+            'httponly' => true,
             'samesite' => 'Lax',
             'secure'   => !empty($_SERVER['HTTPS']),
         ]);
@@ -22,7 +22,7 @@ final class Session
 
     public static function login(array $user): void
     {
-        session_regenerate_id(true);         // fresh id on privilege change
+        session_regenerate_id(true);
         $_SESSION['user'] = [
             'id'         => (int) $user['id'],
             'name'       => $user['name'],

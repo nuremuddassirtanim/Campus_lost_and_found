@@ -3,7 +3,6 @@ final class Item
 {
     public const CATEGORIES = ['Electronics', 'ID & cards', 'Books & notes', 'Bags', 'Keys', 'Clothing', 'Other'];
 
-    /** Public feed with optional search / filters — used by the page and by GET /api/items. */
     public static function feed(array $q = []): array
     {
         $sql    = 'SELECT i.*, u.name AS reporter FROM items i JOIN users u ON u.id = i.user_id WHERE i.status IN (\'open\',\'matched\',\'returned\')';

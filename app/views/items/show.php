@@ -24,7 +24,7 @@
     <?php if ($item['verify_q']): ?>
       <p class="muted small">Verification question: <strong><?= htmlspecialchars($item['verify_q']) ?></strong></p>
     <?php endif; ?>
-    <form id="claim-form" class="stack narrow" method="post" action="<?= $base ?>/api/claims">
+    <form id="claim-form" class="stack narrow align-start" method="post" action="<?= $base ?>/api/claims">
       <input type="hidden" name="csrf" value="<?= $csrf ?>">
       <input type="hidden" name="item_id" value="<?= (int) $item['id'] ?>">
       <div class="field"><label for="answer">Your answer</label>

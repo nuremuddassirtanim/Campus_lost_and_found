@@ -1,5 +1,4 @@
 <?php
-/** Every endpoint here answers JSON and is called from public/js/app.js via fetch(). */
 final class ApiController extends Controller
 {
     public function items(): void
@@ -10,7 +9,7 @@ final class ApiController extends Controller
     public function createItem(): void
     {
         $user = $this->requireJsonAuth('student');
-        $in   = $_POST ?: $this->input();          // FormData when a photo is attached
+        $in   = $_POST ?: $this->input();
         $this->requireCsrf($in);
 
         $res = Item::create((int) $user['id'], $in, $_FILES['photo'] ?? null);

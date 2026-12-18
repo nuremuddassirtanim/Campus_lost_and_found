@@ -25,7 +25,6 @@ final class Database
         return self::$pdo;
     }
 
-    /** Prepared statement helper: Database::run('SELECT … WHERE id = ?', [$id]) */
     public static function run(string $sql, array $params = []): PDOStatement
     {
         $stmt = self::pdo()->prepare($sql);

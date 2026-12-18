@@ -1,0 +1,12 @@
+# macOS
+.DS_Store
+
+# Editor
+.vscode/
+
+# Local credentials: copy app/config/config.sample.php to config.php
+app/config/config.php
+
+# User uploads (keep the folder)
+public/uploads/*
+!public/uploads/.gitkeep

@@ -13,7 +13,6 @@ final class User
         return $row ?: null;
     }
 
-    /** @return array{ok:bool,error?:string,id?:int} */
     public static function register(array $in): array
     {
         $name  = trim($in['name'] ?? '');
@@ -53,7 +52,7 @@ final class User
         return $user;
     }
 
-    // ── "remember me" cookie: selector:validator, validator hashed at rest ──
+    // remember me tokens
 
     public static function issueRememberToken(int $userId, int $days): string
     {

@@ -1,20 +1,20 @@
 /* AIUB Lost & Found stylesheet */
 
 :root {
-  /* ground and ink */
+  /* colors */
   --bg: #f2f2f3;
   --ink: #1d1f20;
   --muted: #6b7075;
   --line: #d5d7d9;
   --paper: #ffffff;
 
-  /* steel accent ramp */
+  /* accent */
   --accent: #5980a6;
   --accent-100: #e7edf3;
   --accent-700: #3d5c7a;
   --accent-900: #22364a;
 
-  /* status tints */
+  /* status colors */
   --warn-bg: #f0ead8;
   --warn-ink: #5c4a1c;
   --good-bg: #e2e8de;
@@ -22,11 +22,11 @@
   --bad-bg: #efdcdc;
   --bad-ink: #6a2f2f;
 
-  /* type */
+  /* fonts */
   --font-head: 'Barlow Condensed', 'Arial Narrow', sans-serif;
   --font-body: 'Barlow', system-ui, sans-serif;
 
-  /* spacing scale */
+  /* spacing */
   --s1: 4px;
   --s2: 8px;
   --s3: 12px;
@@ -34,7 +34,7 @@
   --s6: 24px;
   --s8: 40px;
 
-  /* geometry and motion */
+  /* radius and transitions */
   --radius: 0px;
   --ease: 0.18s ease;
   --ease-slow: 0.22s ease;
@@ -48,7 +48,6 @@
 
 html,
 body {
-  /* no horizontal scroll */
   max-width: 100%;
   overflow-x: hidden;
 }
@@ -229,7 +228,7 @@ code {
   transition: color var(--ease);
 }
 
-/* nav underline animation */
+/* nav underline */
 .nav-links a::after {
   content: '';
   position: absolute;
@@ -276,7 +275,7 @@ code {
   letter-spacing: 0.1em;
 }
 
-/* Blueprint frame: hairline box with "+" corner marks */
+/* Blueprint frame */
 
 .blueprint {
   position: relative;
@@ -697,7 +696,7 @@ textarea.input {
   gap: var(--s2);
 }
 
-/* Spec list and imagery */
+/* Item details */
 
 .spec {
   display: grid;
@@ -829,7 +828,7 @@ body {
   flex-shrink: 0;
 }
 
-/* Filters: three columns */
+/* Filters */
 
 .filters {
   grid-template-columns: repeat(3, 1fr);

@@ -10,6 +10,7 @@ final class Claim
         }
         $item = Item::find($itemId);
         if (!$item)                        { return ['ok' => false, 'error' => 'That item no longer exists.']; }
+        if ($item['status'] !== 'open')    { return ['ok' => false, 'error' => 'This item is not open for claims.']; }
         if ((int) $item['user_id'] === $userId) { return ['ok' => false, 'error' => 'You reported this item yourself.']; }
         if (self::exists($itemId, $userId))     { return ['ok' => false, 'error' => 'You have already filed a claim on this item.']; }
 
@@ -41,7 +42,7 @@ final class Claim
         )->fetchAll();
     }
 
-    /** Approving a claim also marks the item matched. */
+    // approving a claim also marks the item as matched
     public static function setStatus(int $id, string $status): bool
     {
         if (!in_array($status, ['pending', 'approved', 'declined'], true)) { return false; }

@@ -1,7 +1,6 @@
 <?php
 abstract class Controller
 {
-    /** Render a view inside the layout. */
     protected function view(string $template, array $data = [], string $layout = 'layout'): void
     {
         $data['user']  = Session::user();
@@ -25,7 +24,7 @@ abstract class Controller
         exit;
     }
 
-    /** Body of an AJAX request: JSON payload or classic form post. */
+    // JSON body or normal form post
     protected function input(): array
     {
         $raw = file_get_contents('php://input');

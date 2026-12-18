@@ -2,8 +2,6 @@
 /**
  * One-time setup: writes a real bcrypt hash for the admin account.
  * Visit once after importing database/schema.sql, then DELETE this file.
- *
- *   http://localhost/lostfound-php/public/setup.php?password=admin123
  */
 declare(strict_types=1);
 

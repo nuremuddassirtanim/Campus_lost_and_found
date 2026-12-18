@@ -1,7 +1,6 @@
--- AIUB Lost & Found — schema + seed
--- Import this file in phpMyAdmin (Import tab). It creates the database and all tables.
+-- Campus Lost & Found database schema
 
-CREATE DATABASE IF NOT EXISTS 
+CREATE DATABASE IF NOT EXISTS aiub_lostfound
   CHARACTER SET utf8mb4 COLLATE utf8mb4_unicode_ci;
 USE aiub_lostfound;
 
@@ -24,7 +23,7 @@ CREATE TABLE remember_tokens (
   id         INT UNSIGNED AUTO_INCREMENT PRIMARY KEY,
   user_id    INT UNSIGNED NOT NULL,
   selector   CHAR(24)     NOT NULL UNIQUE,
-  validator  CHAR(64)     NOT NULL,          -- sha256 of the random half
+  validator  CHAR(64)     NOT NULL,          
   expires_at DATETIME     NOT NULL,
   CONSTRAINT fk_rt_user FOREIGN KEY (user_id) REFERENCES users(id) ON DELETE CASCADE
 ) ENGINE=InnoDB;
@@ -38,7 +37,7 @@ CREATE TABLE items (
   category    VARCHAR(60)  NOT NULL,
   location    VARCHAR(160) NOT NULL,
   description TEXT         NOT NULL,
-  verify_q    VARCHAR(255) NULL,             -- question a claimant must answer
+  verify_q    VARCHAR(255) NULL,             
   photo       VARCHAR(255) NULL,
   status      ENUM('pending','open','matched','returned','rejected') NOT NULL DEFAULT 'pending',
   created_at  DATETIME     NOT NULL DEFAULT CURRENT_TIMESTAMP,
@@ -59,7 +58,5 @@ CREATE TABLE claims (
   UNIQUE KEY uniq_claim (item_id, user_id)
 ) ENGINE=InnoDB;
 
--- Seed: the admin row. The password hash is written by PHP, not by SQL --
--- open http://localhost/lostfound-php/public/setup.php once after importing.
 INSERT INTO users (name, student_id, email, password_hash, role) VALUES
   ('Campus Security Desk', NULL, 'admin@aiub.edu', 'NEEDS_SETUP', 'admin');
